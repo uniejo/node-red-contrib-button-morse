@@ -16,13 +16,18 @@ const UP = 'up';
 
 // Ordered longest first, so the regexp alternation prefers the longest match.
 const MORSE_CODES = [
+    { seq: '______.._.__________', key: '‰' }, // '0/00'
+    { seq: '_____' + THIN_SPACE + '_.._.' + THIN_SPACE + '_____' + THIN_SPACE + '_____', key: '‰' }, // '0/00'
     { seq: '______.._._____', key: '%' }, // '0/0'
-    { seq: '______' + THIN_SPACE + '.._.' + THIN_SPACE + '_____', key: '%' }, // '0/0'
+    { seq: '_____' + THIN_SPACE + '_.._.' + THIN_SPACE + '_____', key: '%' }, // '0/0'
     // 9
     { seq: '...___...', key: 'SOS' }, // Without letter spaces
     // 8
     { seq: '........', key: ERASE_WORD },
+    // 7
+    { seq: '..._.._', key: '$' },
     // 6
+    { seq: '_._._.', key: ';' }, { seq: '..__._', key: '_' },
     { seq: '._._._', key: '.' }, { seq: '__..__', key: ',' }, { seq: '___...', key: ':' },
     { seq: '..__..', key: '?' }, { seq: '.____.', key: "'" }, { seq: '_...._', key: '-' },
     { seq: '_.__._', key: ')' }, { seq: '._.._.', key: '"' }, { seq: '.__._.', key: '@' },
@@ -36,6 +41,7 @@ const MORSE_CODES = [
     { seq: '_..._', key: '=' }, { seq: '._._.', key: '+' },
     { seq: '.__._', key: 'å' }, // å/à
     { seq: '_._..', key: 'ć' },
+    { seq: '.._..', key: 'é' },
     // 4
     { seq: '_...', key: 'b' }, { seq: '_._.', key: 'c' }, { seq: '.._.', key: 'f' },
     { seq: '....', key: 'h' }, { seq: '.___', key: 'j' }, { seq: '._..', key: 'l' },
