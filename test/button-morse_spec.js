@@ -47,6 +47,13 @@ describe('decode()', function () {
         decode('_____ _.._. _____').should.equal('%');
         decode('______.._._____').should.equal('%');
     });
+    it('decodes ‰ with and without letter spaces', function () {
+        decode('_____ _.._. _____ _____').should.equal('‰');
+        decode('______.._.__________').should.equal('‰');
+    });
+    it('decodes é ; _ and $', function () {
+        decode('.._.. _._._. ..__._ ..._.._').should.equal('é;_$');
+    });
 });
 
 describe('button-morse node', function () {
