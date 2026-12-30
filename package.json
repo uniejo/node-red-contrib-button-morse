@@ -1,6 +1,6 @@
 {
   "name": "node-red-contrib-button-morse",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Timing of Button down/up events, returning press sequence information (Morse code)",
   "main": "button-morse.js",
   "files": [
