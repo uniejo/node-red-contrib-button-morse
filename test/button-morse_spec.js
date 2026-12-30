@@ -43,6 +43,10 @@ describe('decode()', function () {
     it('erases the previous word', function () {
         decode('... ._ ........').should.equal('s');
     });
+    it('decodes % with and without letter spaces', function () {
+        decode('_____ _.._. _____').should.equal('%');
+        decode('______.._._____').should.equal('%');
+    });
 });
 
 describe('button-morse node', function () {

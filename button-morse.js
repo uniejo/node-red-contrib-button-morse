@@ -17,7 +17,7 @@ const UP = 'up';
 // Ordered longest first, so the regexp alternation prefers the longest match.
 const MORSE_CODES = [
     { seq: '______.._._____', key: '%' }, // '0/0'
-    { seq: '______' + THIN_SPACE + '.._.' + THIN_SPACE + '_____', key: '%' }, // '0/0'
+    { seq: '_____' + THIN_SPACE + '_.._.' + THIN_SPACE + '_____', key: '%' }, // '0/0'
     // 9
     { seq: '...___...', key: 'SOS' }, // Without letter spaces
     // 8
