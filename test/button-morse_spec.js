@@ -40,6 +40,9 @@ describe('decode()', function () {
     it('decodes v, u and å correctly', function () {
         decode('..._ .._ .__._').should.equal('vuå');
     });
+    it('keeps opening and closing parentheses in order', function () {
+        decode('_.__. ._ _.__._').should.equal('(a)');
+    });
     it('erases the previous word', function () {
         decode('... ._ ........').should.equal('s');
     });
