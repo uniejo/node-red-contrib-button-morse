@@ -1,19 +1,30 @@
-name: Publish once
+name: Publish to npm
+# Uses npm trusted publishing (OIDC): no token or one-time code needed.
+# The trusted publisher on npmjs.com must name this file, publish.yml.
 on:
   workflow_dispatch:
-    inputs:
-      otp:
-        description: 'Code from authenticator app'
-        required: true
+permissions:
+  contents: read
 jobs:
-  publish:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets npm verify that this workflow is publishing
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # trusted publishing needs npm 11.5.1 or later
           registry-url: https://registry.npmjs.org
-      - run: npm publish --access public --otp=${{ inputs.otp }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
